@@ -18,10 +18,9 @@ docker run -it onto-mutate
 
 # Built the tool
 ## Requirements
- - Java JRE and JDK
- - gradle
+ - a Java installation is required (we built the tool with Java 17)
 ## Setup
-Build the project with gradle using
+Build the project using gradle wrapper by running
 ```
 ./gradlew build 
 ```
