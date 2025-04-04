@@ -1,10 +1,11 @@
 # Welcome to OntoMutate
 
-OntoMutate is a tool to generate synthetic knowledge graphs by applying mutation operations to a provided seed knowledge graph. The source code for the project is hosted on [GitHub](https://github.com/Edkamb/OntoMutate). 
+OntoMutate is a tool to generate synthetic knowledge graphs by applying mutation operations to a provided seed knowledge graph.
 
 
-## How to Start
+## Navigate this Wiki
 
-- You find documentation on the different options on how to set up OntoMutate in [Installation](installation.md).
-- For information about how to use our tool, you should start with the [Basic Usage](basicUsage.md) or our [Tutorial](tutorial.md).
+- [[Installation page|Installation]] contains the documentation on the different options on how to set up OntoMutate on your machine.
+- [[User Documentation |User-Documentation]] contains information about how to use our tool and you can find more examples [[Examples|Examples]]
+- [[Developer Documentation|Developer-Documentation]] contains information about how to extend our tool with custom mutation operators, mutation strategies and input formats.
 
