@@ -2,6 +2,10 @@
 - add subclass of Mutation
 - implement "isApplicable" and "createMutation" functions
 
+# New Consistency Check
+- add subclass to "MaskReasoner" that implements "is consistent"
+- adjust "MaskReasonerFactory" and "ReasoningBackend" enum (all in file with "MaskReasoner")
+
 # Use custom Mutation Strategies
 - add strategy to enum --> refer to from config
 - subclass of strategy class
