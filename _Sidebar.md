@@ -9,7 +9,7 @@
   - [Mask Specification](Mask-Specification)
   - [Examples](Examples)
 
- **For Developers**
+ **Developer Documentation**
   - [Developer Documentation](Developer-Documentation)
 
 
