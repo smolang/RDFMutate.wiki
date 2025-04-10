@@ -72,8 +72,44 @@ A strategy has two elements:
 
 
 #### Example
-The following is an example of a configuration containing all the elements that are allowed
+The following is an example of a configuration containing all the elements that are allowed. Note, that it might take the tool a few tries to generate a mutant that satisfies (all aspects of) the condition.
+```
+strict_parsing: true
+print_summary: true
 
+seed_graph:
+    file: examples/wiki/allFeatures/simpleKG.ttl
+    type: rdf
+    
+output_graph:
+    file: examples/wiki/allFeatures/outputKG.ttl
+    overwrite: true 
+    type: rdf
+    
+number_of_mutations: 10
+
+strategy:
+    name: random
+    seed: 42
+      
+mutation_operators:
+    - module:
+        location: org.smolang.robust.mutant.DefinedMutants
+        operators: 
+            - className: AddSubclassRelationMutation
+            - className: AddObjectPropertyRelationMutation
+    - resource:
+        file: examples/wiki/allFeatures/addRelation.ttl
+        syntax: swrl
+
+condition:
+    reasoning:
+        consistency: true
+        reasoner: hermit
+    masks:
+        - file: examples/wiki/allFeatures/AsubClassOfB.ttl
+        - file: examples/wiki/allFeatures/AsubClassOfC.ttl
+```
 
 
 
