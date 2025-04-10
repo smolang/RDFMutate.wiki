@@ -5,7 +5,7 @@ There are three options to get our tool running.
 
 # Run the provided JAR
 
-# Run Docker Container
+# Run the Tool within the Docker Container
 - build the docker image using the provided docker file
 ```
 docker build -t onto-mutate .
@@ -15,8 +15,9 @@ docker build -t onto-mutate .
 docker run -it onto-mutate
 ```
 - You can run the scripts in the container now
+- To run the tool on inputs from your machine, you can use dockers `-v` option
 
-# Built the tool
+# Built the Tool
 ## Requirements
  - a Java installation is required (we built the tool with Java 17)
 ## Setup
@@ -24,4 +25,5 @@ Build the project using gradle wrapper by running
 ```
 ./gradlew build 
 ```
+- The generated jar-file is located in the folder `build/libs`
 - You are now able to run the scripts from your local folder.
