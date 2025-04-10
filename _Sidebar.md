@@ -8,15 +8,13 @@
 
  [General Usage](User-Documentation)
 
-## Detailed Setup
  [Mutation Operators Specification](Mutation-Operator-Specification)
 
  [Mask Specification](Mask-Specification)
 
-## Examples
 [Examples](Examples)
 
-# Developer Documentation
+# For Developers
 
 [Developer Documentation](Developer-Documentation)
 
