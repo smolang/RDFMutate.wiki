@@ -2,11 +2,11 @@ We assume you set up the tool using one of the options described on the [[Instal
 ## Command Line Arguments
 RDFmutant expects one command line argument specifying the configuration file that describes the mutation that should be performed. The arbument is `--conf=<configuration-file>`, where `<configuration-file>` is the path of the yaml file containing the configuration. We describe in the next paragraph how this file needs to be structured.
 
-## Configuration Specification
+## Configuration File
 Configuration files contain all the information necessary to perform a mutation. The files use the `yaml` format. We first show the mandatory elements before discussing all possible arguments. 
 
 ### Minimal Configuration File
-To use the minimal configuration elements, set the argument `strict_parsing` to true. This allows the tool to use default values for arguments that where not provided. The following elements need to be contained:
+To use the minimal configuration elements, set the argument `strict_parsing` to false. This allows the tool to use default values for elements that where not provided. The following elements need to be contained in the configuration file:
 * `seed_graph`: 
   - contains information about the knowledge graph that is used as the seed to start mutating
   - mandatory element `file`: path, where to find the file containing the knowledge graph
@@ -41,13 +41,38 @@ mutation_operators:
         file: examples/wiki/minimal/addRelation.ttl
         syntax: swrl
 ```
-### Additional Elements
-* print_summary
-* file types (rdf / owl)
-* overwrite output
-* strategy (name + seed)
-* condition (--> see separate file)
-* mutation operators (--> see separate file)
+### Further Elements
+#### General Options
+* `print_summary`: 
+   - is a boolean option (`true` / `false`); default: `false`
+   - if set to `true`, the tool outputs a summary of the performed mutation operations after generating the mutant
+* `strict_parsing`: 
+   - is a boolean option (`true` / `false`); default: `true`
+   - if set to `false`, the tool assumes default values for some of the elements that are not provided. If set to `true` the parsing is more strict, outputting a warning if not all elements are specified.
+
+#### File Options
+There are several arguments that can be provided for the `seed_graph` and `output_graph`.
+
+* `type`:
+   - the type of the file, which is necessary to select the correct parsers
+   - can be either `rdf` for general rdf files, i.e. all RDF serializations supported by Apache Jena, or `owl` for knowledge graphs representing OWL ontologies. In particular, `owl` needs to be selected if files in OWL functional syntax are used.
+   - can be provided for both, `seed_graph` and `output_graph`
+* `overwrite_output`:
+   - is a boolean option (`true` / `false`); default: `false`
+   - defines the behavior if the file for the output graph already exists. If set to `true` the existing file is replaced with the generated graph.
+
+#### Additional Elements
+* All options to specify mutation operators are documented in file for [[Mutation Operators | Mutation-Operator-Specification]]
+* All options to specify conditions that the mutant need to satisfy are documented in file for [[Mask Specification | Mask-Specification]].
+* `strategy`
+   - is an element that used to provide the strategy that should be used when selecting mutation operators in order to generate a mutant that satisfies the provided constraints. At the moment, RDFmutate only provides one strategy, which is random selection of mutation operators. For setting up your own strategy, consult the [[Developer Documentation | Developer-Documentation]].  
+A strategy has two elements:
+   - `name`: the name of the strategy; default: `random`
+   - `seed`: a number that is forwarded to the strategy, e.g. as the seed for a random number generator
+
+
+#### Example
+The following is an example of a configuration containing all the elements that are allowed
 
 
 
