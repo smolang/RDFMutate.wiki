@@ -1,4 +1,3 @@
-# How to Run the Tool
 We assume you set up the tool using one of the options described on the [[Installation page|Installation]].
 ## Command Line Arguments
 RDFmutant expects one command line argument specifying the configuration file that describes the mutation that should be performed. The arbument is `--conf=<configuration-file>`, where `<configuration-file>` is the path of the yaml file containing the configuration. We describe in the next paragraph how this file needs to be structured.
