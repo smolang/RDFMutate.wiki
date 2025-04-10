@@ -42,12 +42,19 @@ mutation_operators:
         file: examples/wiki/minimal/addRelation.ttl
         syntax: swrl
 ```
-### Additional Arguments
-#### Example
+### Additional Elements
+* print_summary
+* file types (rdf / owl)
+* overwrite output
+* strategy (name + seed)
+* condition (--> see separate file)
+* mutation operators (--> see separate file)
 
 # Mask Specification
 
 Masks are way to restrict the shape of the generated mutants. We discuss the motivation why to use them and how to obtain them in detail in our publication ["Mutation-Based Integration Testing of Knowledge Graph Applications"](https://doi.org/10.1109/ISSRE62328.2024.00052).
+
+## how to specify in cofiguration file
 
 ## SHACL Shapes as Masks
 
@@ -57,7 +64,12 @@ Masks are way to restrict the shape of the generated mutants. We discuss the mot
 
 Mutation operators are used to describe the way the the knowledge graph is allowed to evolve. In general, they describe templates with variables that can match at various places in a knowledge graph. We use SWRL rules to encode the mutations.
 
+## Predefined Operators
+- how to add in configuration
+- --> refer to list of all of them
+
 ## Rules as Mutation Operators
+- how to add in configuration
 
 ### Basic Syntax
 
