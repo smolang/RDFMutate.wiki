@@ -10,7 +10,7 @@ java -jar rdfmutate.jar --config=<configuration-file>
 ```
 We are using logback as a logging framework and the default logging level is "info" (see [src/main/resources/logback.xml](https://github.com/Edkamb/OntoMutate/blob/master/src/main/resources/logback.xml)). If you want to change the logging level, you can provide your own logging configuration via a file by running the JAR as follows:
 ```
-java -Dlogback.configurationFile="file:<log-config-file>" -jar rdfmutate.jar --config=<configuration-file>
+java -Dlogback.configurationFile=<logback-config-file> -jar rdfmutate.jar --config=<configuration-file>
 ```
 
 # Run within the Docker Container
