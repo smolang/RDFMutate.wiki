@@ -68,7 +68,7 @@ mutation_operators:
             #misc
             - className: CEUAMutation
             - className: AddDatatypeDefinition
-            - className: AddHasKeyMutation,
+            - className: AddHasKeyMutation
 
             # -------------Abox-----------------------
             # individuals
