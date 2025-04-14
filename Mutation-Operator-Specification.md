@@ -18,6 +18,8 @@ Mutation operators are used to describe the way the the knowledge graph is allow
 ### Example
 
 ## SWRL Extensions
+- consequences are always with respect to graph before mutation, e.g. if node is deleted + used positively in head --> all old statements deleted + new statement with this node added
+
 ### Allowed Built-Ins
 
 ### Example
