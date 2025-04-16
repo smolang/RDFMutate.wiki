@@ -11,7 +11,7 @@ We do not have a dedicated publication for OntoMutate so far. If you use our wor
 ```
 
 # License
-OntoMutate is licensed under Apache-2.0 license.
+OntoMutate is licensed under GPL-3.0 license.
 
 # Acknowledgments
 
