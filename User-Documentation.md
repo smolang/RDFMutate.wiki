@@ -49,6 +49,10 @@ mutation_operators:
 * `strict_parsing`: 
    - is a boolean option (`true` / `false`); default: `true`
    - if set to `false`, the tool assumes default values for some of the elements that are not provided. If set to `true` the parsing is more strict, outputting a warning if not all elements are specified.
+* `number_of_mutants`:
+   - requires an integer; default: `false`
+   - the number of mutant knowledge graphs that are generated. If more than one mutant is requested, the a number is appendend to the file provided in `output_graph`. E.g. for file `file = exampleOutput.ttl` and 5 mutants requested, the files would be named `exampleOutput0.ttl` ,..., `exampleOutput4.ttl`.
+   - use this option to generate mutants in batches, which is more efficient than loading the application for each mutant individually
 
 #### File Options
 There are several arguments that can be provided for the `seed_graph` and `output_graph`.
@@ -87,6 +91,8 @@ output_graph:
     type: rdf
     
 number_of_mutations: 10
+
+number_of_mutants: 1
 
 strategy:
     name: random
