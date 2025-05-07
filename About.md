@@ -1,17 +1,17 @@
 # Citation
 We do not have a dedicated publication for OntoMutate so far. If you use our work or want to mention it in a publication, please cite it in the following way:
 ```
-@misc{ontoMutate,
+@misc{github:rdfMutate,
     author = {Tobias John and
               Einar Broch Johnsen and
               Eduard Kamburjan},
-    title = {OntoMutate},
+    title = {RDFMutate},
     url = {https://github.com/Edkamb/OntoMutate}
 }
 ```
 
 # License
-OntoMutate is licensed under GPL-3.0 license.
+RDFMutate is licensed under GPL-3.0 license.
 
 # Acknowledgments
 
