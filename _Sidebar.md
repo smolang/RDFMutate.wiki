@@ -1,6 +1,8 @@
  **Overview**
   - [Home](Home)	 
   - [About](About)
+  - [Performance Evaluations](Performance-Evaluations)
+
 
  **User Documentation**
   - [Installation](Installation)
