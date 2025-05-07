@@ -1,3 +1,5 @@
+Different (preliminary) versions of RDFmutate have been used in several publications, which included different evaluations of the performance of RDFmutate. This page provides instructions where to find the results and how to reproduce them.
+
 # Evaluation for ISWC 2025 Submission
  - The data, the LaTex source files and the produced PDFs that we used in our submission are in the folder `evaluation/ISWC`
  - RDFmutate can be used to generate the data for the evaluation and LaTex can be used to produce the plots.
@@ -14,6 +16,10 @@
  	cd evaluation
  	./iswcEvaluation.sh 
  	```
+
+# Evaluation for Submission at ESE journal (2025)
+ - The reviewed artifact is available on [Zenodo](https://doi.org/10.5281/zenodo.14939790)
+ - You can also consult the branch [ese](https://github.com/Edkamb/OntoMutate/tree/ese) to find the data used for the evaluation and detailed explanations how to reproduce our results.
 
 # Evaluation for Publication at ISSRE 2024
  - The reviewed artifact is available on [Zenodo](https://doi.org/10.5281/zenodo.13325715)
