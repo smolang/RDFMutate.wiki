@@ -1,16 +1,62 @@
+We provide instructions for four ways to expand RDFmutate that we think will be common request. 
+1. add new mutation operators
+2. add new reasoners for the consistency check
+3. add a new generation strategy
+4. add a new input format for mutation operators
 # Add new Mutation Operators
-- add subclass of Mutation
-- implement "isApplicable" and "createMutation" functions
+Implementing new mutation operators provides a lot of freedom to design them. Mutation operators need to be implemented as a class. They need to be a subclass of the class [`Mutation`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/Mutation.kt). 
 
-# New Consistency Check
-- add subclass to "MaskReasoner" that implements "is consistent"
-- adjust "MaskReasonerFactory" and "ReasoningBackend" enum (all in file with "MaskReasoner")
+The most important attributes are:
+- `model: Model`: a JenaModel that is the seed graph that is mutated
+- `addSet: MutableSet<Statement>`: the set of Statements (triples) that are added when the mutation is executed
+- `removeSet: MutableSet<Statement>`: the set of Statements (triples) that are removed when the mutation is executed
 
-# Use custom Mutation Strategies
-- add strategy to enum --> refer to from config
-- subclass of strategy class
+The following methods should be implemented, i.e. overwritten:
+- `isApplicable(): Boolean`: a function that returns a boolean value. Return `true` if the mutation operator can be applied to `model`
+- `createMutation()`: the function, where the actual mutation is performed. Use `model` to compute, how to mutate the graph, i.e., which triples to add and to remove. You need to add those triples to  `addSet` and `removeSet`.
+
+# New Reasoner for Consistency Check
+
+To add a new reasoner, you need to perform three steps.
+1. add a subclass of `MaskReasoner`
+2. add your reasoner to enum class `ReasoningBackend`
+3. add your reasoner to the `MaskReasonerFactory`
+   
+You need to add your reasoner as a new sub-class for the class [`MaskReasoner`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/reasoning/MaskReasoner.kt). E.g. see the [Apache Jena Reasoner](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/reasoning/MaskReasonerJenaApi.kt) as an example on how to do that.
+
+The following method needs to be implemented:
+- `isConsisten(): ConsistencyResult`: This function returns if the generated model is consistent, or not. This is the main method to implement. The method itself does not take any argument, but the constructor of your reasoner probably does, e.g., the generated mutant model. The result can either be `ConsistencyResult.CONSISTENT`, `ConsistencyResult.INCONSISTENT` or `ConsistencyResult.UNDECIDED`, to reflect the outcome of your reasoner. The generated graph is only valid, if the result is `ConsistencyResult.CONSISTENT`
+
+You also need to add your reasoner to the `ReasoningBackend` that is defined in the same file as the `MaskReasoner` [here](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/reasoning/MaskReasoner.kt). The `SerialName` is used in the yaml-configuration file to select your reasoner.
+
+The last step is to add your reasoner to the [`MaskReasonerFactory`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/reasoning/MaskReasoner.kt), analogue how it is done for all the other reasoners.
+
+# Add a custom Generation Strategy
+Adding a new generation strategy, i.e. a new strategy which sequences of mutation operators to try can be very useful. You need to perform three steps.
+1. add a subclass of `MutationStrategy` and implement the functions
+2. add your reasoner to enum class `MutationStrategyName`
+3. add your reasoner to the class `MutationRunner`
+
+You need to add your strategy as a new sub-class of the class [`MutationStratgy`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/MutationStrategy.kt). You can chose the attributes that you need for your strategy and you can have a look at [`RandomMutationStrategy`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/RandomMutationStrategy.kt) as an inspiration on how to do so. 
+
+The following methods need to be implemented:
+- `hasNextMutationSequence(): Boolean`: returns `true` if the strategy can generate a new sequence of operators. If `false` is returned, the whole generation algorithm is terminated, even if no valid mutant graph was generated until this point.
+- `getNextMutationSequence(): MutationSequence`: This is the method that returns the next sequence to try. Have a look on the implementation of [`MutationSequence`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/MutationSequence.kt) to see how to add mutation operators to an empty sequence. Most notably, one can add objects of `AbstractMutation`, which are extracted by the `MutationRunner` from the configuration and represent the selected mutation operators. Again, we refer to [`RandomMutationStrategy`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/RandomMutationStrategy.kt)  for inspiration.
+
+  You need to add your strategy to the enum class [`MutationStrategyName`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/MutationStrategy.kt) where the `SerialName` is the name that can be used in the yaml configuration file to select the strategy.
+
+The last step is to add your strategy to the [`MutationRunner`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/MutationRunner.kt) class. You need to modify the method `getStrategy(...)`, in particular, the `return` statement at the end. Add your strategy as an option and provide the needed arguments for your strategy. If you want to provide more arguments to your strategy than what the existing strategy need, e.g. to take the mask into account, you need to change the arguments of `getStrategy(...)`.
 
 # Custom Input Format for Mutation Operators
-- add format to enum --> refer to from config
-- add custom parser (produce abstract mutations)
-- add option in selection of parser
+Adding a custom input format for the mutation operators is a bit more complicated. If our provided format using SWRL rules is not enough, you need to perform the following three steps:
+1. add a parser for your file format
+2. add your parser to the enum class `MutationOperatorFormats`
+3. add a method to run your parser to `MutationRunner`
+
+First, you need to implement a parser for your format. Provided a file in your format, your parser should produce a `List<AbstractMutation>`. You can have a look at [`RuleParser`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/ruleMutations/RuleParser.kt) for inspiration, which is a parser for the mutation operators specified using SWRL rules.
+
+The class `AbstractMutation` can be seen as a representation of mutation operators. In the simplest case, an `AbstractMutation` contains only a class that represents a mutation. As your input format will (probably) allow for flexible mutation operators, the second case is more relevant: an object of `AbstractMutation` is represented by a `Mutation` class and a `MutationConfiguration`, where the latter contains information _how_ the mutation is performed, i.e. some parameters. A good example is of this is [`RuleMutation`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/RuleMutation.kt) as a subclass of `Mutation` to represent mutation operators from SWRL rules in general and `RuleMutationConfiguration` (contained in file[`MutationConfiguration`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/MutationConfiguration.kt)) that is the corresponding configuration that contains the parameters extracted from the file with the SWRL rule. As you can see in [`RuleParser`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/ruleMutations/RuleParser.kt)  in the method `getAllRuleMutation()`, we only extracted the configurations from the file and used them to create the list of `AbstractMutation` objects.
+
+Once you have your parser,, you need to add him to the enum class `MutationOperatorFormats`, which can be found in the file [`ConfigParser.kt`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/ConfigParser.kt). The `SerialName` is the name that can be used in the yaml configuration file to select the input format.
+
+The last step is to add your file option in the [`MutationRunner`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/tools/MutationRunner.kt) class. In particular, you need to add your format as an option in the method `getMutationOperators(...)`. You might want to add a new method, similar to `getSwrlMutationOperators(...)` for `MutationRunner` to not overload the `getMutationOperators` method.
