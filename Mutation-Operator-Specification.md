@@ -46,7 +46,7 @@ We use the standard syntax for SWRL rules and expect them to be provided as an R
 
 The consequences in the head are always with respect to the seed graph before the mutation, i.e. they are applied independently of each other. This is especially relevant, when the consequences are conflicting. E.g. consider the case that a node is deleted in the head AND it is used in some triple that is added in the head. In this case, all (old) triples in the seed graph in which the node occurs are deleted BUT the new triple is also added, i.e. the node occurs at this one place in the mutant graph despite it being deleted. In the case that a triple is added and deleted by the same mutation, the graph is not changed. In general, we advice against using rules that can have such conflicting consequences as it might unforeseen orunintendedd consequences.
 
-## SWRL Extensions
+### SWRL Extensions
 We extended the SWRL format a bit to better use it for mutation operators:
 - we allow arbitrary IRIs to be used as proper-ties in property-atoms, whereas the SWRL standard only allows object or data properties. This extension allows the user to target arbitrary triples, including those that specify schema-information.
 - we define a few new built-Ins to be used as atoms to express more complex selections / consequences (see next section)
