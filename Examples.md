@@ -98,6 +98,90 @@ mutation_operators:
 ```
 
 # SHACL shapes
+We provide some example SHACL shapes that can be useful to generate RDF graphs. We demonstrate the following cases
+1. existence of a specific triple
+1. conditions based on class of nodes
+1. connection of different shapes
+1. complex property paths
+
+There are also plenty of examples in the [SHACL standard](https://www.w3.org/TR/shacl/).
+
+## Existence of a Triple
+We can use SHACL shapes to ensure that a specific triple is contained in the generated graph. E.g., the following shape ensures that the triple `(:A, rdfs:subClassOf :B)` is contained in the generated graph. 
+
+This is the example using turtle syntax:
+```
+@prefix :     <https://smolang.org/swrlTest#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:shape0  rdf:type  sh:NodeShape;
+        sh:property    [ sh:hasValue  :B;
+                         sh:minCount  1;
+                         sh:path      rdfs:subClassOf
+                       ];
+        sh:targetNode  :A .
+```
+
+## Classes of Nodes
+We can use more general SHACL shapes to express not only conditions about specific nodes but about all nodes that are of some type. The following example targets all nodes that are within the class `:Dog` and requires that they are connected via a relation with the property `:hasOwner` to at least one node that is also in the class `:Human`. I.e., every dog needs to have an owner that is a human.
+
+This is the example using turtle syntax:
+```
+@prefix :     <https://smolang.org/swrlTest#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+:shape1 a sh:NodeShape ; 
+        sh:targetClass :Dog ;
+        sh:property [
+            sh:path :hasOwner ; 
+            sh:minCount 1 ;
+            sh:class :Human ; 
+        ].
+```
+## Connect different Shapes
+Different shapes can refer to each other by their name. E.g. the following shapes work together to express that all subway cars should be at a final station, where a final station is one that has at most one neighboring station. Note, that `:FinalStation` does not have a target, i.e., this shape is only relevant because it is mentioned by the other shape.
+
+This is the example using turtle syntax:
+```
+@prefix : <https://smolang.org/swrlTest#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+
+:FinalStation a sh:NodeShape ;
+        sh:property [
+            sh:path :nextStation ;
+            sh:maxCount 1 ;
+        ].
+
+:SubwayAtStart  a sh:NodeShape ;
+                sh:targetClass :SubwayCar ;
+                sh:property [
+                    sh:path :isAt ;
+                    sh:node :FinalStation ; 
+                ].
+```
+
+## Complex Property Paths
+One can express complex paths instead of single properties. The following describes that `:alice` is at a station, which is connected via `:nextStation` to the station that is closest to her home. The term `(^:closestStation)` refers to the inverse of a path.
+
+This is the example using turtle syntax:
+```
+@prefix : <https://smolang.org/swrlTest#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+
+:shape3 a sh:NodeShape ;
+    sh:targetNode :alice ;
+    sh:property    [
+        sh:property sh:path (:atStation)/(:nextStation*)/(^:closestStation);
+        sh:hasValue :aliceHome ;
+        sh:minCount  1;
+    ].
+```
 
 # SWRL Rules as Mutation Operators
 We show some example SWRL rules that describe mutation operators. In particular, we show rules that demonstrate the usage of our custom built-ins.
