@@ -5,6 +5,7 @@ Masks are way to restrict the shape of the generated mutants. We discuss the mot
 
 ## how to specify in cofiguration file
 
-## SHACL Shapes as Masks
+### Selection of Reasoner
 
-## Example
+## SHACL Shapes
+
