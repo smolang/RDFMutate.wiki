@@ -7,7 +7,7 @@ Mutation Operators are implemented as java classes. They can be used by naming t
 ```
 mutation_operators:
     - module:
-        location: org.smolang.robust.mutant.DefinedMutants
+        location: org.smolang.robust.mutant.operators
         operators: 
             - className: AddSubclassRelationMutation
             - className: AddObjectPropertyRelationMutation
