@@ -14,6 +14,11 @@ java -Dlogback.configurationFile=<logback-config-file> -jar rdfmutate.jar --conf
 ```
 
 # 2. Run within the Docker Container
+- clone the repository
+```
+git clone https://github.com/Edkamb/OntoMutate.git
+cd OntoMutate
+```
 - build the docker image using the provided docker file
 ```
 docker build -t rdf-mutate .
@@ -32,11 +37,11 @@ Instead of using a release, you can build the JAR-file yourself from the source 
 ## Requirements
  - a Java installation is required (we built the tool with Java 17)
 ## Setup
-Build the project using gradle wrapper by running
+Build a JAR for the project using gradle wrapper by running
 ```
 git clone https://github.com/Edkamb/OntoMutate.git
 cd OntoMutate
-./gradlew build 
+./gradlew shadowJar
 ```
 - The generated jar-file is located in the folder `build/libs`
 - You are now able to run the scripts from your local folder as described in "1. Run the Provided JAR".
