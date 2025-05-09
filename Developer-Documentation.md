@@ -3,6 +3,7 @@ We provide instructions for four ways to expand RDFmutate that we think will be 
 2. add new reasoners for the consistency check
 3. add a new generation strategy
 4. add a new input format for mutation operators
+
 # Add new Mutation Operators
 Implementing new mutation operators provides a lot of freedom to design them. Mutation operators need to be implemented as a class. They need to be a subclass of the class [`Mutation`](https://github.com/Edkamb/OntoMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/Mutation.kt). 
 
@@ -14,6 +15,11 @@ The most important attributes are:
 The following methods should be implemented, i.e. overwritten:
 - `isApplicable(): Boolean`: a function that returns a boolean value. Return `true` if the mutation operator can be applied to `model`
 - `createMutation()`: the function, where the actual mutation is performed. Use `model` to compute, how to mutate the graph, i.e., which triples to add and to remove. You need to add those triples to  `addSet` and `removeSet`.
+
+RDFmutate does not need to be recompiled to use the new mutation operator as long as it can be found by specifying the class path. I.e. you need to compile the source code of your operator to a `.class` file and need to modify the java class path accordingly. Assuming, your `.class` file is in a directory `newOperators`, you can call RDFmutate as follows to use them  (where `<configuration-file>` is a yaml configuration file that contains a reference to the new operator):
+```
+java -cp rdfmutate.jar:newOperators/* org.smolang.robust.MainKt --config=<configuration-file> 
+```
 
 # New Reasoner for Consistency Check
 
