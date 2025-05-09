@@ -1,12 +1,12 @@
 # Citation
-We do not have a dedicated publication for OntoMutate so far. If you use our work or want to mention it in a publication, please cite it in the following way:
+We do not have a dedicated publication for RDFMutate so far. If you use our work or want to mention it in a publication, please cite it in the following way:
 ```
 @misc{github:rdfMutate,
     author = {Tobias John and
               Einar Broch Johnsen and
               Eduard Kamburjan},
     title = {RDFMutate},
-    url = {https://github.com/Edkamb/OntoMutate}
+    url = {https://github.com/smolang/RDFMutate}
 }
 ```
 
