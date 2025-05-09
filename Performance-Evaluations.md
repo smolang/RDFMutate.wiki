@@ -14,13 +14,13 @@ Different (preliminary) versions of RDFmutate have been used in several publicat
  	- run the following to run the evaluation with fewer data samples (run time: ~10min):
  	```
  	cd evaluation
- 	./iswcEvaluation.sh 
+ 	./iswcEvaluationLimited.sh 
  	```
 
 # Evaluation for Submission at ESE journal (2025)
- - The reviewed artifact is available on [Zenodo](https://doi.org/10.5281/zenodo.14939790)
- - You can also consult the branch [ese](https://github.com/Edkamb/OntoMutate/tree/ese) to find the data used for the evaluation and detailed explanations how to reproduce our results.
+ - The artifact is available on [Zenodo](https://doi.org/10.5281/zenodo.14939790)
+ - You can also consult the branch [ese](https://github.com/smolang/RDFMutate/tree/ese) to find the data used for the evaluation and detailed explanations how to reproduce our results.
 
 # Evaluation for Publication at ISSRE 2024
  - The reviewed artifact is available on [Zenodo](https://doi.org/10.5281/zenodo.13325715)
- - You can also consult the branch [issre](https://github.com/Edkamb/OntoMutate/tree/issre) to find the data used for the evaluation and detailed explanations how to reproduce our results.
+ - You can also consult the branch [issre](https://github.com/smolang/RDFMutate/tree/issre) to find the data used for the evaluation and detailed explanations how to reproduce our results.
