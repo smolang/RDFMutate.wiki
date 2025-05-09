@@ -43,5 +43,5 @@ git clone https://github.com/Edkamb/OntoMutate.git
 cd OntoMutate
 ./gradlew shadowJar
 ```
-- The generated jar-file is located in the folder `build/libs`
+- The generated jar-file is located in the folder `build/libs` and has the name `rdfmutate-<version>.jar`
 - You are now able to run the scripts from your local folder as described in "1. Run the Provided JAR".
