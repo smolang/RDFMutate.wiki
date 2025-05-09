@@ -4,11 +4,11 @@ There are three options to get our tool running, depending on your preferences.
 1. Built the tool locally.
 
 # 1. Run the provided JAR
-Get the most current version of RDFmutate from the [releases](https://github.com/Edkamb/OntoMutate/releases). The provided JAR is built for Java version 17. You can run the tool using the following command:
+Get the most current version of RDFmutate from the [releases](https://github.com/smolang/RDFMutate/releases). The provided JAR is built for Java version 17. You can run the tool using the following command:
 ```
 java -jar rdfmutate.jar --config=<configuration-file>
 ```
-We are using logback as a logging framework and the default logging level is "info" (see [src/main/resources/logback.xml](https://github.com/Edkamb/OntoMutate/blob/master/src/main/resources/logback.xml)). If you want to change the logging level, you can provide your own logging configuration via a file by running the JAR as follows:
+We are using logback as a logging framework and the default logging level is "info" (see [src/main/resources/logback.xml](https://github.com/smolang/RDFMutate/blob/master/src/main/resources/logback.xml)). If you want to change the logging level, you can provide your own logging configuration via a file by running the JAR as follows:
 ```
 java -Dlogback.configurationFile=<logback-config-file> -jar rdfmutate.jar --config=<configuration-file>
 ```
@@ -16,8 +16,8 @@ java -Dlogback.configurationFile=<logback-config-file> -jar rdfmutate.jar --conf
 # 2. Run within the Docker Container
 - clone the repository
 ```
-git clone https://github.com/Edkamb/OntoMutate.git
-cd OntoMutate
+git clone https://github.com/smolang/RDFMutate.git
+cd RDFMutate
 ```
 - build the docker image using the provided docker file
 ```
@@ -39,8 +39,8 @@ Instead of using a release, you can build the JAR-file yourself from the source 
 ## Setup
 Build a JAR for the project using gradle wrapper by running
 ```
-git clone https://github.com/Edkamb/OntoMutate.git
-cd OntoMutate
+git clone https://github.com/smolang/RDFMutate.git
+cd RDFMutate
 ./gradlew shadowJar
 ```
 - The generated jar-file is located in the folder `build/libs` and has the name `rdfmutate-<version>.jar`
