@@ -16,11 +16,11 @@ java -Dlogback.configurationFile=<logback-config-file> -jar rdfmutate.jar --conf
 # 2. Run within the Docker Container
 - build the docker image using the provided docker file
 ```
-docker build -t onto-mutate .
+docker build -t rdf-mutate .
 ```
 - create a new container, where you can run the scripts in
 ```
-docker run -it onto-mutate
+docker run -it rdf-mutate
 ```
 - You can run the scripts in the container now
   - `mutate.sh` calls the mutation generator (provide arguments as explained in "1. Run the provided JAR"
