@@ -1,8 +1,8 @@
-Different (preliminary) versions of RDFmutate have been used in several publications, which included different evaluations of the performance of RDFmutate. This page provides instructions where to find the results and how to reproduce them.
+Different (preliminary) versions of RDFMutate have been used in several publications, which included different evaluations of the performance of RDFMutate. This page provides instructions where to find the results and how to reproduce them.
 
 # Evaluation for ISWC 2025 Submission
  - The data, the LaTex source files and the produced PDFs that we used in our submission are in the folder `evaluation/ISWC`
- - RDFmutate can be used to generate the data for the evaluation and LaTex can be used to produce the plots.
+ - RDFMutate can be used to generate the data for the evaluation and LaTex can be used to produce the plots.
 	 - requirements:
 		 + an version of Java (we used Java 17)
 		 + an installation of `pdflatex`
