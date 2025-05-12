@@ -1,11 +1,23 @@
-We assume you set up the tool using one of the options described on the [[Installation page|Installation]].
-## Command Line Arguments
-RDFmutant expects one command line argument specifying the configuration file that describes the mutation that should be performed. The arbument is `--conf=<configuration-file>`, where `<configuration-file>` is the path of the yaml file containing the configuration. We describe in the next paragraph how this file needs to be structured.
+# Run RDFmutate
 
-## Configuration File
-Configuration files contain all the information necessary to perform a mutation. The files use the `yaml` format. We first show the mandatory elements before discussing all possible arguments. 
+We assume you obtained RDFmutate as a JAR-file `rdfmutate.jar` using one of the options described on the [[Installation page|Installation]]. 
 
-### Minimal Configuration File
+You can run RDFmutate using the following command:
+```
+java -jar rdfmutate.jar --config=<configuration-file>
+```
+`<configuration-file>` is the path of a yaml file containing the configuration. We describe in the next section how this file needs to be structured.
+
+We are using logback as a logging framework and the default logging level is "info" (see [src/main/resources/logback.xml](https://github.com/smolang/RDFMutate/blob/master/src/main/resources/logback.xml)). If you want to change the logging level, you can provide your own [logging configuration](https://logback.qos.ch/manual/configuration.html) via a file by running the JAR as follows:
+```
+java -Dlogback.configurationFile=<logback-config-file> -jar rdfmutate.jar --config=<configuration-file>
+```
+
+
+# Configuration File
+RDFmutant expects one command line argument specifying the configuration file that describes the mutation that should be performed.  Configuration files contain all the information necessary to perform a mutation. The files use the `yaml` format. We first show the mandatory elements before discussing all possible arguments. 
+
+## Minimal Configuration File
 To use the minimal configuration elements, set the argument `strict_parsing` to false. This allows the tool to use default values for elements that where not provided. The following elements need to be contained in the configuration file:
 * `seed_graph`: 
   - contains information about the knowledge graph that is used as the seed to start mutating
@@ -23,7 +35,7 @@ To use the minimal configuration elements, set the argument `strict_parsing` to 
     - mandatory element `file`: path, where to find the file containing the mutation operators
     - mandatory element `syntax`: syntax of the encoding of the operators (see paragraph about how to specify mutation operators further down below)
 
-#### Example
+### Example
 Here is an example of such a minimal configuration file.
 ```
 strict_parsing: false
@@ -41,8 +53,8 @@ mutation_operators:
         file: examples/wiki/minimal/addRelation.ttl
         syntax: swrl
 ```
-### Further Elements
-#### General Options
+## Further Elements
+### General Options
 * `print_summary`: 
    - is a boolean option (`true` / `false`); default: `false`
    - if set to `true`, the tool outputs a summary of the performed mutation operations after generating the mutant
@@ -54,7 +66,7 @@ mutation_operators:
    - the number of mutant knowledge graphs that are generated. If more than one mutant is requested, the a number is appendend to the file provided in `output_graph`. E.g. for file `file = exampleOutput.ttl` and 5 mutants requested, the files would be named `exampleOutput0.ttl` ,..., `exampleOutput4.ttl`.
    - use this option to generate mutants in batches, which is more efficient than loading the application for each mutant individually
 
-#### File Options
+### File Options
 There are several arguments that can be provided for the `seed_graph` and `output_graph`.
 
 * `type`:
@@ -65,7 +77,7 @@ There are several arguments that can be provided for the `seed_graph` and `outpu
    - is a boolean option (`true` / `false`); default: `false`
    - defines the behavior if the file for the output graph already exists. If set to `true` the existing file is replaced with the generated graph.
 
-#### Additional Elements
+### Additional Elements
 * All options to specify mutation operators are documented in file for [[Mutation Operators | Mutation-Operator-Specification]]
 * All options to specify conditions that the mutant need to satisfy are documented in file for [[Mask Specification | Mask-Specification]].
 * `strategy`
@@ -75,7 +87,7 @@ A strategy has two elements:
    - `seed`: a number that is forwarded to the strategy, e.g. as the seed for a random number generator
 
 
-#### Example
+### Example
 The following is an example of a configuration containing all the elements that are allowed. Note, that it might take the tool a few tries to generate a mutant that satisfies (all aspects of) the condition.
 ```
 strict_parsing: true
