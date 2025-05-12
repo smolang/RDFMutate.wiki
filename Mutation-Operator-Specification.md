@@ -17,7 +17,7 @@ The user needs to specify a few elements:
 - `location`: the name of the java module
 - `operators`: the operators that should be used from this module. It contains a list of `className` elements that specify the names of the mutation operators that should be used.
   
-All mutation operators that RDFmutate provides are contained in the [[List of Predfeined Mutation Operators|List-of-Mutation-Operators]].
+All mutation operators that RDFMutate provides are contained in the [[List of Predfeined Mutation Operators|List-of-Mutation-Operators]].
 
 Instructions on how to implement you own mutation operators are provided in the [[Developer Documentation|Developer-Documentation]].
 
@@ -37,14 +37,14 @@ mutation_operators:
 The user needs to specify a few elements: 
 - `resource` contains all information about importing operators from a file
 - `file` is the path of the file
-- `syntax` specifies the syntax that is used to specify the mutation operator. At the moment, RDFmutate supports only `swrl`. Instructions on how to add a new format can be found in the [[Developer Documentation|Developer-Documentation]].
+- `syntax` specifies the syntax that is used to specify the mutation operator. At the moment, RDFMutate supports only `swrl`. Instructions on how to add a new format can be found in the [[Developer Documentation|Developer-Documentation]].
 
 All mutation operators from a file are imported. I.e., if the file contains multiple SWRL rules, multiple operators are imported. The user can specify multiple files to import mutation operators in one configuration file by listing multiple `resource` elements in the `mutation_operators` element.
 
 ### Basic Application
 We use the standard syntax for SWRL rules and expect them to be provided as an RDF graph. The rules are of the form `(body, head)`. To apply such a rule, a location in the seed graph is identified, where `body` matches. As `body` might contain variables, there could be multiple such locations, in which case one is selected randomly. When the mutation operator is applied, the consequences described by the assertions in its head are performed. In the simplest case, this means that the atoms in the head are added to the KG.
 
-The consequences in the head are always with respect to the seed graph before the mutation, i.e. they are applied independently of each other. This is especially relevant, when the consequences are conflicting. E.g. consider the case that a node is deleted in the head AND it is used in some triple that is added in the head. In this case, all (old) triples in the seed graph in which the node occurs are deleted BUT the new triple is also added, i.e. the node occurs at this one place in the mutant graph despite it being deleted. In the case that a triple is added and deleted by the same mutation, the graph is not changed. In general, we advice against using rules that can have such conflicting consequences as it might unforeseen orunintendedd consequences.
+The consequences in the head are always with respect to the seed graph before the mutation, i.e. they are applied independently of each other. This is especially relevant, when the consequences are conflicting. E.g. consider the case that a node is deleted in the head AND it is used in some triple that is added in the head. In this case, all (old) triples in the seed graph in which the node occurs are deleted BUT the new triple is also added, i.e. the node occurs at this one place in the mutant graph despite it being deleted. In the case that a triple is added and deleted by the same mutation, the graph is not changed. In general, we advice against using rules that can have such conflicting consequences as it might unforeseen or unintended consequences.
 
 ### SWRL Extensions
 We extended the SWRL format a bit to better use it for mutation operators:
