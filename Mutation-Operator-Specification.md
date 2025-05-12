@@ -62,4 +62,9 @@ The following are all the built-ins that we allow in RDF rules, their number of 
 | `rdfmutate:deleteNode`          | 1           | head  | all triples containing this node are deleted from KG                     |
 | `rdfmutate:replaceWith`         | 2           | head  | the first node is replaced by the second node in all triples             |
 
+### Restrictions
+There are some restrictions on the usage of variables. They are necessary to define a finite set of possible values for them, when the operators are executed.
+ - variables that occur in an `NegativePropertyAssertion` atom in the body of the rule need to occur in at least one other atom, i.e., that is not negated, in the body
+ - each variable that occurs in the head of the rule must occur in some atom in the body of the rule
 
+If one of the restrictions is violated, a warning is raised.
