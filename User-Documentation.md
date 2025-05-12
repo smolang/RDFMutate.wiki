@@ -1,8 +1,8 @@
-# Run RDFmutate
+# Run RDFMutate
 
-We assume you obtained RDFmutate as a JAR-file `rdfmutate.jar` using one of the options described on the [[Installation page|Installation]]. 
+We assume you obtained RDFMutate as a JAR-file `rdfmutate.jar` using one of the options described on the [[Installation page|Installation]]. 
 
-You can run RDFmutate using the following command:
+You can run RDFMutate using the following command:
 ```
 java -jar rdfmutate.jar --config=<configuration-file>
 ```
@@ -81,7 +81,7 @@ There are several arguments that can be provided for the `seed_graph` and `outpu
 * All options to specify mutation operators are documented in file for [[Mutation Operators | Mutation-Operator-Specification]]
 * All options to specify conditions that the mutant need to satisfy are documented in file for [[Mask Specification | Mask-Specification]].
 * `strategy`
-   - is an element that used to provide the strategy that should be used when selecting mutation operators in order to generate a mutant that satisfies the provided constraints. At the moment, RDFmutate only provides one strategy, which is random selection of mutation operators. For setting up your own strategy, consult the [[Developer Documentation | Developer-Documentation]].  
+   - is an element that used to provide the strategy that should be used when selecting mutation operators in order to generate a mutant that satisfies the provided constraints. At the moment, RDFMutate only provides one strategy, which is random selection of mutation operators. For setting up your own strategy, consult the [[Developer Documentation | Developer-Documentation]].  
 A strategy has two elements:
    - `name`: the name of the strategy; default: `random`
    - `seed`: a number that is forwarded to the strategy, e.g. as the seed for a random number generator
@@ -128,7 +128,3 @@ condition:
         - file: examples/wiki/allFeatures/AsubClassOfB.ttl
         - file: examples/wiki/allFeatures/AsubClassOfC.ttl
 ```
-
-
-
-
