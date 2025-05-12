@@ -24,15 +24,20 @@ java -cp rdfmutate.jar:newOperators/* org.smolang.robust.MainKt --config=<config
 ## Example
 The following is a Kotlin class implementing a simple mutation operator. The operator selects a topping and adds a new node, which is a pizza with the selected topping.
 ```
+import org.apache.jena.rdf.model.*
+import org.apache.jena.vocabulary.RDF
+import org.smolang.robust.mutant.Mutation
+import kotlin.random.Random
+
 class PizzaMutation(model: Model) : Mutation(model) {
   val topping: Resource = model.getResource(":Topping")
   val pizza: Resource = model.getResource(":Pizza")
-  val t: Property = model.getProperty(":hasTopping")
+  val hasTopping: Property = model.getProperty(":hasTopping")
 
   override fun createMutation() {
     val toppings = model.listResourcesWithProperty(RDF.type, topping)
     val t = toppings.toSet().random()
-    val p = model.createResource(":newPizza"+ Random.nextInt())
+    val p = model.createResource(":newPizza" + Random.nextInt())
     addSet.add(model.createStatement(p, RDF.type, pizza))
     addSet.add(model.createStatement(p, hasTopping, t))
     super.createMutation()
