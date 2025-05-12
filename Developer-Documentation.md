@@ -21,6 +21,25 @@ RDFMutate does not need to be recompiled to use the new mutation operator as lon
 java -cp rdfmutate.jar:newOperators/* org.smolang.robust.MainKt --config=<configuration-file> 
 ```
 
+## Example
+The following is a Kotlin class implementing a simple mutation operator. The operator selects a topping and adds a new node, which is a pizza with the selected topping.
+```
+class PizzaMutation(model: Model) : Mutation(model) {
+  val topping: Resource = model.getResource(":Topping")
+  val pizza: Resource = model.getResource(":Pizza")
+  val t: Property = model.getProperty(":hasTopping")
+
+  override fun createMutation() {
+    val toppings = model.listResourcesWithProperty(RDF.type, topping)
+    val t = toppings.toSet().random()
+    val p = model.createResource(":newPizza"+ Random.nextInt())
+    addSet.add(model.createStatement(p, RDF.type, pizza))
+    addSet.add(model.createStatement(p, hasTopping, t))
+    super.createMutation()
+  }
+}
+```
+
 # New Reasoner for Consistency Check
 
 To add a new reasoner, you need to perform three steps.
