@@ -1,7 +1,5 @@
  **Overview**
   - [Home](Home)	 
-  - [About](About)
-  - [Performance Evaluations](Performance-Evaluations)
 
 
  **User Documentation**
@@ -14,6 +12,10 @@
 
  **Developer Documentation**
   - [Developer Documentation](Developer-Documentation)
+
+**Misc**
+  - [Performance Evaluations](Performance-Evaluations)
+  - [About](About)
 
 
 
