@@ -5,7 +5,7 @@ This page contains examples for
 
 # Configuration File
 ## Generating OWL-EL Ontologies
-The following configuration is an example of how to mutate an OWL-EL ontology by only using mutation operators that guarantee that the resulting ontology is again within the OWL-EL fragment. Mainly, the configuration lists all 55 mutation operators that are designed to add and delete all kinds of features that are allowed in OWL-EL ontologies.
+The following configuration is an example of how to mutate an OWL-EL ontology by only using mutation operators that guarantee that the resulting ontology is again within the OWL-EL fragment. Mainly, the configuration lists 55 mutation operators that are designed to add and delete all kinds of features that are allowed in OWL-EL ontologies.
 ```
 strict_parsing: false
 
@@ -100,7 +100,7 @@ mutation_operators:
 # SHACL shapes
 We provide some example SHACL shapes that can be useful to generate RDF graphs. We demonstrate the following cases
 1. existence of a specific triple
-1. conditions based on class of nodes
+1. conditions targeting classes of nodes
 1. connection of different shapes
 1. complex property paths
 
@@ -117,15 +117,15 @@ This is the example using turtle syntax:
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 :shape0  rdf:type  sh:NodeShape;
-        sh:property    [ sh:hasValue  :B;
+         sh:targetNode  :A ;
+         sh:property   [ sh:hasValue  :B;
                          sh:minCount  1;
                          sh:path      rdfs:subClassOf
-                       ];
-        sh:targetNode  :A .
+                       ].
 ```
 
 ## Classes of Nodes
-We can use more general SHACL shapes to express not only conditions about specific nodes but about all nodes that are of some type. The following example targets all nodes that are within the class `:Dog` and requires that they are connected via a relation with the property `:hasOwner` to at least one node that is also in the class `:Human`. I.e., every dog needs to have an owner that is a human.
+We can use more general SHACL shapes to express not only conditions about specific nodes but about all nodes that are of some type. The following example targets all nodes that are within the class `:Dog` and requires that they are connected via a relation with the property `:hasOwner` to at least one node that is in the class `:Human`. I.e., every dog needs to have an owner that is a human.
 
 This is the example using turtle syntax:
 ```
@@ -196,7 +196,7 @@ We show rules for
 1. replacing one node with another one
 
 ## Simple Triple Selection / Adding Triple
-Selecting triples can be done with the `swrl:IndividualPropertyAtom` atoms. We generalize the standard SWRL interpretation an allow arbitrary IRIs to occur as arguments. The following mutation operator selects an arbitrary triple and inserts a triple where the subject and object are replaced with each other. Of course, the arguments do not need to be variables but can also be specific node. 
+Selecting triples can be done with the `swrl:IndividualPropertyAtom` atoms. We generalize the standard SWRL interpretation and allow arbitrary IRIs to occur as arguments. The following mutation operator selects a triple with property `:p` and adds a triple to the RDF graph where the subject and object are swapped. 
 
 The following is the rule using turtle syntax: 
 ```
@@ -207,7 +207,7 @@ The following is the rule using turtle syntax:
 
 :x rdf:type swrl:Variable .
 :y rdf:type swrl:Variable .
-:p rdf:type swrl:Variable .
+:p rdf:type owl:ObjectProperty .
 
 [  rdf:type swrl:Imp ;
    swrl:body [ rdf:type swrl:AtomList ;
@@ -228,9 +228,10 @@ The following is the rule using turtle syntax:
               ]
  ] .
 ```
+Unlike in the example, the arguments do not need to be variables but can also be specific node. 
 
 ## Use Data Properties
-We allow to specifically encode data properties to refer to relations with literals. The following rule targets relations where the object is the number `0.5` and adds a relation with the same relation but with a the new literal `"a new value"^^xsd:string` as the object.
+We allow to encode data properties to refer to relations with literals. The following rule targets relations where the object is the number `0.5` and adds a relation with the same relation but with a the new literal `"a new value"^^xsd:string` as the object.
 
 The following is the rule in turtle syntax:
 ```
@@ -240,7 +241,7 @@ The following is the rule in turtle syntax:
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :x rdf:type swrl:Variable .
-:dp rdf:type swrl:Variable .
+:dp rdf:type owl:DatatypeProperty .
 
 [ rdf:type swrl:Imp ;
   swrl:body [ rdf:type swrl:AtomList ;
@@ -278,9 +279,9 @@ The following is the SWRL rule as turtle code:
                 rdf:first [ rdf:type swrl:BuiltinAtom ;
                             swrl:builtin owl:NegativePropertyAssertion;
                             swrl:arguments ( :x
-                                              rdf:type
-                                              :A
-                                            )
+                                             rdf:type
+                                             :A
+                                           )
                           ] ;
                 rdf:rest [  rdf:type swrl:AtomList ;
                             rdf:first [ rdf:type swrl:ClassAtom ;
@@ -301,7 +302,7 @@ The following is the SWRL rule as turtle code:
 ```
 
 ## Delete Triple
-We use `owl:NegativePropertyAssertion` as a builtin in the head of a rule to encode a triple that is removed from the RDF graph when the mutation operator is applied. The following rule selects triples that specify that the variable `:x` is within the class `:A`. The consequence is, that such a triple is removed from the graph.
+We use `owl:NegativePropertyAssertion` as a built-in in the head of a rule to encode a triple that is removed from the RDF graph when the mutation operator is applied. The following rule selects triples that specify that the variable `:x` is within the class `:A`. The consequence is, that such a triple is removed from the graph.
 
 The following is the rule using turtle syntax:
 ```
@@ -325,9 +326,9 @@ The following is the rule using turtle syntax:
                 rdf:first [ rdf:type swrl:BuiltinAtom ;
                             swrl:builtin owl:NegativePropertyAssertion;
                             swrl:arguments ( :x
-                                              rdf:type
-                                              :A
-                                            )
+                                             rdf:type
+                                             :A
+                                           )
                           ] ;
                 rdf:rest rdf:nil
               ]
@@ -336,6 +337,7 @@ The following is the rule using turtle syntax:
 
 ## Add new Node
 The following operator adds a new node to the graph. In particular, a old node that is of type `pipe:PipeSegment` is selected. A new node of type `pipe:PipeSegment` is added and connected via `pipe:nextTo` to the selected node.
+
 The following is the rule in turtle notation:
 ```
 @prefix swrl: <http://www.w3.org/2003/11/swrl#> .
@@ -409,7 +411,7 @@ The following is the SWRL rule in turtle syntax.
 ```
 
 ## Replace one Node with another Node
-Using our builtin `rdfmutate:replaceWith`, one can replace a node with another node everywhere in the graph. The following rule replaces the node `:a` with the node `:b`. The rule has an empty body, i.e. there are no conditions to when the rule is applied (this is also not necessary, as there are no variables in this example).
+Using our built-in `rdfmutate:replaceWith`, one can replace a node with another node everywhere in the graph. The following rule replaces the node `:a` with the node `:b`. The rule has an empty body, i.e. there are no restrictions to when the rule is applied (this is also not necessary, as there are no variables in this example).
 
 The following is the rule using turtle syntax:
 ```
