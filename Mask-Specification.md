@@ -22,12 +22,12 @@ The condition has two elements: the `reasoning` and the `masks`.
     - if set to `false`, the consistency classification of the reasoner is irrelevant
   - `reasoner`
     - the reasoner that is used
-    - RDFmutate provides the following OWL reasoners HermiT (`hermit`), Pellet (`pellet`), ELK (`elk`) and the OWL reasoner of Apache Jena (`jena`)
+    - RDFMutate provides the following OWL reasoners HermiT (`hermit`), Pellet (`pellet`), ELK (`elk`) and the OWL reasoner of Apache Jena (`jena`)
     - value `none` can be used if no reasoner should be used
 - `masks` allows to provide a list of files from which SHACL shapes should be loaded
   - `file`: element that contains the path to a file
 
-If you want to use reasoners that are not provided by RDFmutate, please consult the [[Developer Documentation|Developer-Documentation]].
+If you want to use reasoners that are not provided by RDFMutate, please consult the [[Developer Documentation|Developer-Documentation]].
 
 ## SHACL Mask Files
 We use the [SHACL standard](https://www.w3.org/TR/shacl/) to express restrictions on the shape of the generated graph. All the shapes from all the files are combined into one shape graph by RDFMutate and the generated graphs do all conform to this combined shape graph. 
