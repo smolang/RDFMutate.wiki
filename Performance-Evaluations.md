@@ -1,6 +1,7 @@
 Different (preliminary) versions of RDFMutate have been used in publications, which included different evaluations of the performance of RDFMutate. This page provides instructions where to find the results and how to reproduce them.
 
 # Evaluation for ISWC 2025 Submission
+ - The artifact is available on [Zenodo](https://doi.org/10.5281/zenodo.15394157)
  - The data, the LaTex source files and the produced PDFs that we used in our submission are in the folder `evaluation/ISWC`
  - RDFMutate can be used to generate the data for the evaluation and LaTex can be used to produce the plots.
 	 - requirements:
