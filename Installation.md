@@ -6,7 +6,7 @@ There are three options to get RDFMutate running, depending on your preferences.
 # 1. Run the provided JAR
 Get the newst version of RDFMutate from the [releases](https://github.com/smolang/RDFMutate/releases). The provided JAR is built for Java version 17. 
 
-# 3. Build RDFMutate Locally
+# 2. Build RDFMutate Locally
 Instead of using a release, you can build the JAR-file yourself from the source code. 
 ## Requirements
  - Java installation (we built RDFMutate with Java 17)
