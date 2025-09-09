@@ -1,12 +1,15 @@
 # Citation
-We do not have a dedicated publication for RDFMutate so far. If you use our work or want to mention it in a publication, please cite it in the following way:
+We are going to have a publication for RDFMutate at ISWC 2025. If you use our work or want to mention it in a publication, please cite it in the following way:
 ```
-@misc{github:rdfMutate,
-    author = {Tobias John and
-              Einar Broch Johnsen and
-              Eduard Kamburjan},
-    title = {RDFMutate},
-    url = {https://github.com/smolang/RDFMutate}
+@inproceedings{rdfMutate,
+    author    = {Tobias John and
+                 Einar Broch Johnsen and
+                 Eduard Kamburjan},
+    title     = {RDFMutate: Mutation-Based Generation of Knowledge Graphs},
+    booktitle = {The Semantic Web - {ISWC} 2025 - 24rd International Semantic Web Conference, Proceedings},
+    series    = {Lecture Notes in Computer Science},
+    publisher = {Springer},
+    year      = {2025}
 }
 ```
 
