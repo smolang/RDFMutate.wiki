@@ -10,7 +10,7 @@ Implementing new mutation operators provides more freedom then expressing them u
 2. Compile the new operator to get a `.class` file
 3. Use the compiled mutation operator
 
-### 1. Implementing the new Mutation Operator
+### 1. Implement the new Mutation Operator
 Mutation operators need to be implemented as a class and need to be a subclass of the class [`Mutation`](https://github.com/smolang/RDFMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/Mutation.kt). 
 
 The most important attributes of the super-class are:
