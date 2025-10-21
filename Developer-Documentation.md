@@ -5,7 +5,13 @@ We provide instructions on how to implement four types of extensions of RDFMutat
 4. add a new input format for mutation operators
 
 # Add a new Mutation Operator
-Implementing new mutation operators provides more freedom then expressing them using SWRL rules. Mutation operators need to be implemented as a class and need to be a subclass of the class [`Mutation`](https://github.com/smolang/RDFMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/Mutation.kt). 
+Implementing new mutation operators provides more freedom then expressing them using SWRL rules. This involves three steps:
+1. Implement the new mutation operator as a new class
+2. Compile the new operator to get a `.class` file
+3. Use the compiled mutation operator
+
+### 1. Implementing the new Mutation Operator
+Mutation operators need to be implemented as a class and need to be a subclass of the class [`Mutation`](https://github.com/smolang/RDFMutate/blob/master/src/main/kotlin/org/smolang/robust/mutant/Mutation.kt). 
 
 The most important attributes of the super-class are:
 - `model: Model`: a JenaModel that is the seed graph, which gets mutated
@@ -14,8 +20,19 @@ The most important attributes of the super-class are:
 
 The following methods should be implemented, i.e. overwritten:
 - `isApplicable(): Boolean`: a function that returns a boolean value. Return `true` if the mutation operator can be applied to `model`
-- `createMutation()`: the function, where the actual mutation is performed. Use `model` to compute, how to mutate the graph, i.e., which triples to add and to remove. You only need to add the appropriate triples to the sets `addSet` and `removeSet`. Applying the changes to the seed graph is taken care of by the super-class `Mutation`.
+- `createMutation()`: the function, where the actual mutation is performed. Use `model` to compute, how to mutate the graph, i.e., which triples to add and to remove. You only need to add the appropriate triples to the sets `addSet` and `removeSet`. Applying the changes to the seed graph is taken care of by the super-class `Mutation`. The function should contain a call to the function `createMutation()` of the super-class, which handles some required, generic setup.
 
+### 2. Compile the new Mutation Operator
+To compile your class, you need to add the JAR of RDFMutate to the class path to ensure that the required classes are found. You can do so with the following command if you are developing a Java class:
+```
+javac -cp rdfmutate.jar <your-class>.java
+```
+If you are developing a Kotlin class, you can use the following command:
+```
+kotlinc -cp rdfmutate.jar <your-class>.kt 
+```
+
+### 3. Use the Compiled Mutation Operator
 RDFMutate does not need to be recompiled to use the new mutation operator as long as it can be found using the class path. I.e. you need to compile the source code of your operator to a `.class` file and need to modify the java class path accordingly. Assuming, your `.class` file is in a directory `newOperators`, you can call RDFMutate as follows to use the new operator (where `<configuration-file>` is a yaml configuration file that contains a reference to the new operator):
 ```
 java -cp rdfmutate.jar:newOperators/* org.smolang.robust.MainKt --config=<configuration-file> 
