@@ -5,6 +5,17 @@ We presented RDFMutate at ISWC 2025. If you use our work or want to mention it i
     author    = {Tobias John and
                  Einar Broch Johnsen and
                  Eduard Kamburjan},
+    editor    = {Garijo, Daniel and
+                 Kirrane, Sabrina and
+                 Salatino, Angelo and
+                 Shimizu, Cogan and
+                 Acosta, Maribel and
+                 Nuzzolese, Andrea Giovanni and
+                 Ferrada, Sebasti{\'a}n and
+                 Soulard, Thibaut and
+                 Kozaki, Kouji and
+                 Takeda, Hideaki and
+                 Gentile, Anna Lisa},
     title     = {RDFMutate: Mutation-Based Generation of Knowledge Graphs},
     booktitle = {The Semantic Web -- ISWC 2025},
     series    = {Lecture Notes in Computer Science},
