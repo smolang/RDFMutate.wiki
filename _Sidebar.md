@@ -8,6 +8,7 @@
   - [Mutation Operator Specification](Mutation-Operator-Specification)
     - [List of Predefined Mutation Operators](List-of-Mutation-Operators)
   - [Mask Specification](Mask-Specification)
+  - [Operator Extraction](Operator-Extraction)
   - [Examples](Examples)
 
  **Developer Documentation**
