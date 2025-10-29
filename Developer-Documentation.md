@@ -17,10 +17,11 @@ The most important attributes of the super-class are:
 - `model: Model`: a JenaModel that is the seed graph, which gets mutated
 - `addSet: MutableSet<Statement>`: the set of Statements (triples) that are added when the mutation is executed
 - `removeSet: MutableSet<Statement>`: the set of Statements (triples) that are removed when the mutation is executed
+- `updateRequestList: List<UpdateRequest>`: the list of update requests that are performed when the mutation is executed
 
 The following methods should be implemented, i.e. overwritten:
 - `isApplicable(): Boolean`: a function that returns a boolean value. Return `true` if the mutation operator can be applied to `model`
-- `createMutation()`: the function, where the actual mutation is performed. Use `model` to compute, how to mutate the graph, i.e., which triples to add and to remove. You only need to add the appropriate triples to the sets `addSet` and `removeSet`. Applying the changes to the seed graph is taken care of by the super-class `Mutation`. The function should contain a call to the function `createMutation()` of the super-class, which handles some required, generic setup.
+- `createMutation()`: the function, where the actual mutation is performed. Use `model` to compute, how to mutate the graph, i.e., which triples to add and to remove. You have two options: (i) You add the appropriate triples to the sets `addSet` and `removeSet` _OR_ (ii) you add update requests to the list `updateRequestList`. It is not allowed to use the sets of statements and the list of update requests at the same time. Applying the changes to the seed graph is taken care of by the super-class `Mutation`. The function should contain a call to the function `createMutation()` of the super-class, which handles some required, generic setup.
 
 ### 2. Compile the new Mutation Operator
 To compile your class, you need to add the JAR of RDFMutate to the class path to ensure that the required classes are found. You can do so with the following command if you are developing a Java class:
@@ -59,6 +60,28 @@ class PizzaMutation(model: Model) : Mutation(model) {
     addSet.add(model.createStatement(p, hasTopping, t))
     super.createMutation()
   }
+}
+```
+The following is a Kotlin class implementing the same mutation operator but making use of the `updateRequestList` instead of the `addSet`. Note, that the SAQRL query needs to include definitions for the used prefixes and how we can use `LIMIT` to ensure that the new pizza has only one new topping.
+```
+class PizzaMutation(model: Model) : Mutation(model) {
+    override fun createMutation() {
+        val newPizza = ":newPizza" + Random.nextInt()
+        val query = """
+                prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+                INSERT { 
+                  $newPizza rdf:type :Pizza .
+                  $newPizza :hasTopping ?t . 
+                }
+                WHERE { 
+                  SELECT ?t  WHERE {
+                    ?t rdf:type :Topping.
+                  } LIMIT 1
+                } 
+            """.trimIndent()
+        updateRequestList.add(UpdateFactory.create(query))
+        super.createMutation()
+    }
 }
 ```
 
