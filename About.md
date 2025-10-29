@@ -19,6 +19,7 @@ We presented RDFMutate at ISWC 2025. If you use our work or want to mention it i
     title     = {RDFMutate: Mutation-Based Generation of Knowledge Graphs},
     booktitle = {The Semantic Web -- ISWC 2025},
     series    = {Lecture Notes in Computer Science},
+    volume    = {16141},
     publisher = {Springer Nature Switzerland},
     address   = {Cham},
     pages     = {295--312},
